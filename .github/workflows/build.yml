@@ -10,7 +10,7 @@ jobs:
           distribution: temurin
           java-version: '8'
       - run: |
-          unzip -o rustex4.zip
+          unzip -o "$(ls rustex*.zip | sort -V | tail -1)"
           curl -sSfL -o /tmp/g.zip https://services.gradle.org/distributions/gradle-4.9-bin.zip
           unzip -q /tmp/g.zip -d /tmp
           /tmp/gradle-4.9/bin/gradle build --stacktrace
